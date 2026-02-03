@@ -34,7 +34,7 @@ class UserTower(nn.Module):
             ])
             prev_dim = hidden_dim
 
-        layers.append(nn.Linear(prev_dim, embedding_dim))
+        layers.append(nn.Linear(prev_dim, embedding_dim)) # The final layer is a plain Linear without ReLU/Dropout/BatchNorm
 
         self.mlp = nn.Sequential(*layers)
 
