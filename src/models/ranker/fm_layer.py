@@ -12,9 +12,9 @@ class FMLayer(nn.Module):
 
     def forward(self, embeddings):
         """
-        Compute FM component: Σ Σ <v_i, v_j> x_i x_j
+        Compute FM component: Σ Σ <v_i, v_j> x_i x_j # complexity O(n²k)
 
-        Efficient implementation: (Σx_i·v_i)² - Σ(x_i·v_i)²
+        Efficient implementation: (Σx_i·v_i)² - Σ(x_i·v_i)² # complexity O(nk)
 
         Args:
             embeddings: list of tensors [(batch_size, embedding_dim), ...]
@@ -30,4 +30,4 @@ class FMLayer(nn.Module):
 
         fm_output = 0.5 * torch.sum(square_of_sum - sum_of_square, dim=1, keepdim=True)
 
-        return fm_output
+        return fm_output # (batch_size, 1) Single scalar value per sample that represents the sum of all pairwise feature interactions.

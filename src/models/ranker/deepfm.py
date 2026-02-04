@@ -44,7 +44,7 @@ class DeepFM(nn.Module):
             output: (batch_size, 1) predicted probability
         """
         embeddings = []
-        for feature_name in self.features.keys():
+        for feature_name in self.features.keys(): # Each embedding lookup only retrieves the row corresponding to the active category; Memory efficient: Don't need to create a massive one-hot vector
             if feature_name in features:
                 emb = self.embeddings[feature_name](features[feature_name])
                 embeddings.append(emb)
